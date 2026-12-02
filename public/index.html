@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAFIA | Online</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div><main class="app">
+<header><div class="logo">♠</div><div><h1>MAFIA <span>ONLINE</span></h1><p>ليلتك... قرارك... ومن تثق به؟</p></div></header>
+<section id="home" class="panel">
+  <h2>ادخل عالم المافيا</h2><label>اسم اللاعب</label><input id="playerName" maxlength="20" placeholder="اكتب اسمك">
+  <div class="actions"><button id="createBtn" class="primary">إنشاء غرفة</button></div>
+  <div class="join"><input id="roomCode" maxlength="5" placeholder="رمز الغرفة"><button id="joinBtn">انضمام</button></div>
+  <p id="homeError" class="error"></p>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="room-head"><div><small>رمز الغرفة</small><strong id="roomCodeView">-----</strong></div><button id="copyBtn" class="ghost">نسخ الدعوة</button></div>
+  <p class="muted">أرسل الرمز لأصدقائك. تبدأ اللعبة عند وجود 5 لاعبين على الأقل.</p>
+  <h3>اللاعبون <span id="playerCount"></span></h3><div id="players" class="players"></div>
+  <button id="startBtn" class="primary full hidden">ابدأ اللعبة</button><p id="lobbyError" class="error"></p>
+</section>
+<section id="game" class="panel hidden">
+  <div class="statusline"><span id="phasePill" class="pill">الليل</span><span id="roundLabel">الجولة 1</span></div>
+  <h2 id="phaseTitle">حلّ الليل...</h2><p id="phaseMessage" class="muted"></p>
+  <div id="roleCard" class="role-card hidden"><small>دورك السري</small><h2 id="roleName"></h2><p id="roleDesc"></p></div>
+  <div id="actionArea"></div>
+  <div id="investigation" class="notice hidden"></div>
+  <h3>حالة اللاعبين</h3><div id="gamePlayers" class="players"></div>
+  <button id="nextNightBtn" class="primary full hidden">بدء الليل التالي</button>
+  <div id="gameError" class="error"></div>
+</section>
+<div id="toast" class="toast"></div>
+<footer>MAFIA ONLINE · لعبة اجتماعية للأصدقاء</footer>
+</main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
